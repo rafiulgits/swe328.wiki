@@ -1,4 +1,4 @@
-### to setup PHP for postgresql checkout the repository readme
+### to setup PHP for postgresql checkout the repository README
 ***
 ```php
 <?php 
@@ -22,3 +22,6 @@
 	}
  ?>
 ```
+
+`pg_connect(..)` function will take the necessary arguments to connect with a database and return true or false as value.
+`true` means script successfully connect with the database and `false` means the connection or the parameters are not valid. 
