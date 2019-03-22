@@ -1,6 +1,6 @@
 | Storage Procedure (SP) | User Define Function (UDF) |
 --- | --- |
- SP can return zero, single or multiple values. | UDF can return one value which is mandatory.
+ SP can't return zero, single or multiple values. | UDF can return one value which is mandatory.
 Transaction can use in SP | Transaction can't use in UDF
 SP have input/output parameter | UDF only have input parameter
 Function can call from SP | SP can't call from UDF
