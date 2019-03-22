@@ -1,0 +1,1 @@
+![drop_truncate_delete](https://svgshare.com/i/Bvv.svg)
