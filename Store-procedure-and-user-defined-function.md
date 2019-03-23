@@ -33,7 +33,19 @@ A user defined function provides a mechanism for extending the functionality of 
 
 ##### `How to work`:
 > SQL command for creating a user defined function
+```sql
+CREATE OR REPLACE FUNCTION total()
+RETURNS SETOF account
+
+AS $$
+BEGIN
+	RETURN QUERY select * from account;
+END;
+$$ LANGUAGE plpgsql;
 ```
+> calling the function
+```sql
+SELECT * FROM total();
 ```
 
 
