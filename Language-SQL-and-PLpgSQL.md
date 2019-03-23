@@ -32,20 +32,20 @@ select update_account();
    ```
  * Features: dynamic queries, local variable, loops, conditions, transaction commands and many more.
  * All query plans can be cached and we can use as a prepared statement.
-    > PL/pgSQL language function
-    ```plpgsql
-     CREATE OR REPLACE FUNCTION total()
-     RETURNS SETOF account
+ > PL/pgSQL language function
+```plpgsql
+CREATE OR REPLACE FUNCTION total()
+RETURNS SETOF account
 
-     AS $$
-     BEGIN
-     RETURN QUERY select * from account;
-     END;
-     $$ LANGUAGE plpgsql;
-     ```
+AS $$
+BEGIN
+RETURN QUERY select * from account;
+END;
+$$ LANGUAGE plpgsql;
+```
 
-     > calling the function
-     ```sql
-     SELECT * FROM total();
-     ```
+> calling the function
+```sql
+SELECT * FROM total();
+```
  
