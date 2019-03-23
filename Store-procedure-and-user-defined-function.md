@@ -1,3 +1,43 @@
+### Store Procedure:
+A subroutine available to applications that access a relational database management system.
+
+##### `How to work`
+> account table
+
+| phone char(12) | name char(30) | address char(30) |
+| --- | --- | --- |
+01XXXXXXXXXX | 'Rafiul Islam' | 'Sylhet' |
+
+> SQL command for create procedure
+```sql
+CREATE OR REPLACE PROCEDURE addAccount(username varchar(30), phone varchar(30), address varchar(30))
+LANGUAGE SQL
+AS $$
+    INSERT INTO account values(phone, username, address);
+$$ 
+```
+> executing a stored procedure
+```sql
+CALL addAccount('Partha', '01XXXXXXXXXX', 'Sylhet');
+```
+
+##### Benefits of Store Procedure:
+ * `Network Traffic`: Work directly within the database =.
+ * `Encapsulation`: Storing business logic as an API in the database.
+ * `Security`: Access rights can be granted to functions/procedures.
+ * `Injection Attack`: Can offer protection.
+
+***
+### User Defined Function:
+A user defined function provides a mechanism for extending the functionality of the database server by adding function.
+
+##### `How to work`:
+> SQL command for creating a user defined function
+```
+```
+
+
+***
 #### `Difference between Store Procedure and User Defined Function`
 
 
