@@ -20,3 +20,32 @@ LANGUAGE SQL;
 ```sql
 select update_account();
 ```
+***
+### PL/pgSQL language:
+ * PL/pgSQL is a procedural language, we can execute a block of statement inside the database server.
+   > A block: 
+   ```plpgsql
+   BEGIN
+      statements
+      ...
+   END;
+   ```
+ * Features: dynamic queries, local variable, loops, conditions, transaction commands and many more.
+ * All query plans can be cached and we can use as a prepared statement.
+    > PL/pgSQL language function
+    ```plpgsql
+     CREATE OR REPLACE FUNCTION total()
+     RETURNS SETOF account
+
+     AS $$
+     BEGIN
+     RETURN QUERY select * from account;
+     END;
+     $$ LANGUAGE plpgsql;
+     ```
+
+     > calling the function
+     ```sql
+     SELECT * FROM total();
+     ```
+ 
