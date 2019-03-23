@@ -1,3 +1,8 @@
-## Welcome to the swe328 wiki!
+<h1 align="center">
+<kbd align="center">
 
- #### [connect php with postgreSQL](https://github.com/rafiulgits/swe328/wiki/Connect-PHP-with-PostgreSQL)
+![](https://media.metrolatam.com/2018/01/26/destacadotroll550x325.jpg)
+# Checkout the sidebar
+
+</kbd>
+</h1>
