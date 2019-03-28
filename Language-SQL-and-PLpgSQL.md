@@ -20,6 +20,9 @@ LANGUAGE SQL;
 ```sql
 select update_account();
 ```
+
+### `SQL language don't have RETURN ability.`
+
 ***
 ### PL/pgSQL language:
  * PL/pgSQL is a procedural language, we can execute a block of statement inside the database server.
