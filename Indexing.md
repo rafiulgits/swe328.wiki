@@ -6,7 +6,7 @@
 
 A cluster index means telling the database to store the close values actually close to one another on the disk. They can uniquely identify the rows in the SQL table. Every table can have exactly one one clustered index. A cluster index can covers more than one column. By default, a column with a primary key already has a clustered index.
 
-![dictionary](<http://irelandtodaynews.com/wp-content/uploads/2016/09/dictionary-390055_640.jpg>)
+![dictionary](<https://i.postimg.cc/4ykbDb1y/dictionary-390055-640.jpg>)
 
 ### A dictionary itself a table with clustered index. Because all the data physically stored in alphabetical order.
 
@@ -87,6 +87,3 @@ ALTER TABLE profile CLUSTER ON profile_index;
 ```sql
 CLUSTER profile;
 ```
-
-***
-
