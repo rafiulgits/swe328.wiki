@@ -1,4 +1,4 @@
-[Cluster and Non Cluster indexing](<https://stackoverflow.com/questions/1251636/what-do-clustered-and-non-clustered-index-actually-mean>)
+###  [Cluster and Non Cluster indexing](<https://stackoverflow.com/questions/1251636/what-do-clustered-and-non-clustered-index-actually-mean>)
 
 ***
 
@@ -22,5 +22,71 @@ Non clustered indexing are like simple indexing of a book. They are just used fo
 
 ***
 
+### PostgreSQL Indexing
 
+PostgreSQL automatically create indexes for `PRIMARY KEY`  and every `UNIQUE` constraints of a table. Login to a database in PostgreSQL terminal and type  `\d table_name`. All stored indexes will be visualized. If there exist the a clustered index that will also be identified.
+
+#### Creating a table
+
+```sql
+CREATE TABLE IF NOT EXISTS profile(
+	uid serial NOT NULL UNIQUE PRIMARY KEY,
+	username varchar(30) NOT NULL UNIQUE,
+	phone varchar(11) NOT NULL UNIQUE,
+	age smallint CHECK(age>12),
+	address text NULL
+);
+```
+
+#### 3 index will be created automatically. All these indexes are non clustered 
+
+```
+"profile_pkey" PRIMARY KEY, btree (uid)
+"profile_phone_key" UNIQUE CONSTRAINT, btree (phone)
+"profile_username_key" UNIQUE CONSTRAINT, btree (username)
+```
+
+#### Create our own index with uid and username
+
+```sql
+CREATE INDEX profile_index ON profile(uid, username);
+```
+
+> This is actually a non cluster index. Now make it to the cluster index
+
+#### Making a non cluster index to a cluster one
+
+```sql
+ALTER TABLE profile CLUSTER ON profile_index;
+```
+
+> check the table `\d profile`. it will show like this
+>
+> ```
+>                                      Table "public.profile"
+>   Column  |         Type          | Collation | Nullable |               Default
+> ----------+-----------------------+-----------+----------+--------------------------------------
+>  uid      | integer               |           | not null | nextval('profile_uid_seq'::regclass)
+>  username | character varying(30) |           | not null |
+>  phone    | character varying(11) |           | not null |
+>  age      | smallint              |           |          |
+>  address  | text                  |           |          |
+> Indexes:
+>     "profile_pkey" PRIMARY KEY, btree (uid)
+>     "profile_phone_key" UNIQUE CONSTRAINT, btree (phone)
+>     "profile_username_key" UNIQUE CONSTRAINT, btree (username)
+>     "profile_index" btree (uid, username) CLUSTER
+> Check constraints:
+>     "profile_age_check" CHECK (age > 12)
+> ```
+>
+> See, profile_index now CLUSTER
+
+#### Now, re-cluster the table so that the table can follow the cluster index role
+
+```sql
+CLUSTER profile;
+```
+
+***
 
