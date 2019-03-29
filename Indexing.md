@@ -18,7 +18,7 @@ Non clustered indexing are like simple indexing of a book. They are just used fo
 
 ![book content index](<https://www.pdfindexgenerator.com/wp-content/uploads/2016/10/toc_sample.jpg>)
 
-### A book content table just remember the content name and its page location.  It is not sure that the data is unique. Because same paragraph or text line or word can placed many times.
+### A book content table just remember the content name and its page location.  It is not sure that the data is unique. Because same paragraph or text line or word can be placed many times.
 
 ***
 
