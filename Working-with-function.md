@@ -1,4 +1,14 @@
-void : Function  : parameter
+### Default Table
+
+| salary | uid |
+| --- | --- |
+| 900 | 1 |
+| 1000 | 2 |
+| 1100 | 3 |
+
+***
+
+### void function with int parameter in SQL language
 
 ```sql
 CREATE OR REPLACE FUNCTION renew(_tk int)
@@ -17,7 +27,7 @@ SELECT renew(1000);
 
 ***
 
-INT : function : parameter
+### int return type function with int parameter
 
 ```SQl
 CREATE OR REPLACE FUNCTION renew(_tk int)
@@ -42,7 +52,7 @@ SELECT renew(1000);
 
 ***
 
-INT : function : no parameter : if conditions
+### int return type function with no parameter. IF condition applied.
 
 ```sql
 CREATE OR REPLACE FUNCTION grade()
@@ -79,7 +89,7 @@ SELECT grade();
 
 ***
 
-TEXT : function : No parameter : CASE condition
+### text return type function with no parameter. CASE condition applied.
 
 ```sql 
 CREATE OR REPLACE FUNCTION grade()
@@ -111,8 +121,7 @@ SELECT grade();
 
 ***
 
-INT : function : no parameter : while loop
-
+### int return type function with no parameter. WHILE loop applied.
 ```sql
 CREATE OR REPLACE FUNCTION grade()
 RETURNS INT
@@ -139,7 +148,7 @@ SELECT grade();
 
 ***
 
-INT : function : no parameter : for loop : log message
+### int return type function with no parameter. FOR loop applied with LOG message.
 
 ```sql
 CREATE OR REPLACE FUNCTION grade()
