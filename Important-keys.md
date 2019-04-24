@@ -10,7 +10,7 @@ A Database is an organized collection of data.
 ****
 
 ##### Entity:
-> A single unique object in the real object that is being mastered.
+> A single unique object in the real world that is being mastered.
 >> A single person, A single product, A single organization.
 
 ##### Entity-types:
